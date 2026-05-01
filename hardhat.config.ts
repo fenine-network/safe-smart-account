@@ -38,6 +38,7 @@ if (["mainnet", "rinkeby", "kovan", "goerli"].includes(argv.network) && INFURA_K
 }
 
 import "./src/tasks/local_verify"
+import "./src/tasks/fenine_verify"
 import "./src/tasks/deploy_contracts"
 import "./src/tasks/show_codesize"
 import { BigNumber } from "@ethersproject/bignumber";
@@ -120,7 +121,11 @@ const userConfig: HardhatUserConfig = {
     fantomTestnet: {
       ...sharedNetworkConfig,
       url: `https://rpc.testnet.fantom.network/`,
-    }
+    },
+    fenine: {
+      ...sharedNetworkConfig,
+      url: `https://rpc.fene.app`,
+    },
   },
   deterministicDeployment,
   namedAccounts: {
